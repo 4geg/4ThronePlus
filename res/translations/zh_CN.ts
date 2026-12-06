@@ -9321,10 +9321,6 @@ Close without saving?</source>
         <translation>安装仪表盘失败</translation>
     </message>
     <message>
-        <source>Last download request has not finished yet</source>
-        <translation>上次的下载请求尚未完成</translation>
-    </message>
-    <message>
         <source>Failed to download update assets</source>
         <translation>下载更新资源失败</translation>
     </message>

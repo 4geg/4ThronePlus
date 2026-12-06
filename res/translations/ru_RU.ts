@@ -9231,10 +9231,6 @@ Please try again.</source>
         <translation>Не удалось установить веб-панель</translation>
     </message>
     <message>
-        <source>Last download request has not finished yet</source>
-        <translation>Предыдущая загрузка ещё не завершилась</translation>
-    </message>
-    <message>
         <source>Traffic Graph</source>
         <translation>График</translation>
     </message>

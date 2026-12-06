@@ -4313,10 +4313,6 @@ Error: %1</source>
         <translation>نمی‌توان شروع کرد</translation>
     </message>
     <message>
-        <source>Last download request has not finished yet</source>
-        <translation>آخرین درخواست بارگیری هنوز به پایان نرسیده است</translation>
-    </message>
-    <message>
         <source>Traffic Graph</source>
         <translation>نمودار ترافیک</translation>
     </message>
