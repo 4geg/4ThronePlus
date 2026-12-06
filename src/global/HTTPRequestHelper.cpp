@@ -1,6 +1,7 @@
 #include "include/global/HTTPRequestHelper.hpp"
 
 #include <QNetworkProxy>
+#include <QCryptographicHash>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
@@ -148,7 +149,8 @@ namespace Configs_network {
         return {};
     }
 
-    QString NetworkRequestHelper::DownloadAsset(const QString &url, const QString &fileName, bool useProxy, bool strictTls) {
+    QString NetworkRequestHelper::DownloadAsset(const QString &url, const QString &fileName, bool useProxy, bool strictTls,
+                                                const QByteArray &sha256) {
         QNetworkRequest request;
         QNetworkAccessManager accessManager;
         accessManager.setTransferTimeout(kDownloadAssetIdleTimeoutMs);
@@ -199,6 +201,9 @@ namespace Configs_network {
         }
         if (body.isEmpty()) {
             return QObject::tr("Download failed: the server returned an empty response.");
+        }
+        if (!sha256.isEmpty() && QCryptographicHash::hash(body, QCryptographicHash::Sha256).toHex() != sha256) {
+            return QObject::tr("The downloaded file did not match the release checksum.");
         }
 
         const auto filePath = Configs::GetBasePath() + "/" + fileName;

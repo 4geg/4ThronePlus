@@ -714,22 +714,6 @@ How to update?</source>
         <translation type="unfinished">بروزرسانی</translation>
     </message>
     <message>
-        <source>Not official support platform</source>
-        <translation type="unfinished">پلتفرم پشتیبانی رسمی نیست</translation>
-    </message>
-    <message>
-        <source>Requesting update error: %1</source>
-        <translation type="unfinished">خطای درخواست به‌روزرسانی: %1</translation>
-    </message>
-    <message>
-        <source>No update</source>
-        <translation type="unfinished">بدون بروزرسانی جدید</translation>
-    </message>
-    <message>
-        <source>Update is ready, restart to install?</source>
-        <translation type="unfinished">به روز رسانی آماده است، برای نصب مجدد راه اندازی شود؟</translation>
-    </message>
-    <message>
         <source>Select</source>
         <translation>انتخاب</translation>
     </message>
@@ -1045,16 +1029,8 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
 <context>
     <name>DialogAbout</name>
     <message>
-        <source>About Throne</source>
-        <translation>درباره Throne</translation>
-    </message>
-    <message>
         <source>Version:</source>
         <translation>نسخه:</translation>
-    </message>
-    <message>
-        <source>Open-source and cross platform Desktop Proxy management utility developed as a successor to Nekoray.</source>
-        <translation>ابزار متن‌باز و چندسکویی مدیریت پروکسی برای دسکتاپ که به‌عنوان جانشین Nekoray توسعه یافته است.</translation>
     </message>
     <message>
         <source>Support Throne</source>
@@ -1074,10 +1050,6 @@ Throne در پس‌زمینه دوباره تلاش می‌کند و راه‌ا
     <message>
         <source>Update</source>
         <translation>به‌روزرسانی</translation>
-    </message>
-    <message>
-        <source>Throne %1 is available, you are using %2.</source>
-        <translation>نسخه %1 از Throne در دسترس است، نسخه فعلی شما %2 است.</translation>
     </message>
     <message>
         <source>Release notes are unavailable.</source>
@@ -4433,16 +4405,8 @@ Error: %1</source>
         <translation>فایل‌های داده‌های جغرافیایی در حال دانلود هستند.</translation>
     </message>
     <message>
-        <source>Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.</source>
-        <translation>تا زمانی که یک Throne پس‌زمینه (PID %1) از همین نصب اجرا می‌شود، به‌روزرسانی در دسترس نیست؛ ابتدا آن را متوقف کنید.</translation>
-    </message>
-    <message>
         <source>Kill switch is blocking traffic</source>
         <translation>Kill switch در حال مسدود کردن ترافیک است</translation>
-    </message>
-    <message>
-        <source>Check for updates</source>
-        <translation>بررسی به‌روزرسانی</translation>
     </message>
     <message>
         <source>About</source>

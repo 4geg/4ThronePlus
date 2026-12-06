@@ -295,6 +295,7 @@ bool DialogEditProfile::typeSelected(const QString &newType) {
         if (newEnt) {
             ent = Configs::dataManager->profilesRepo->NewProfile(type);
             ent->gid = groupId;
+            if (auto *hysteria = ent->Hysteria()) hysteria->protocol_version = "2";
         }
 
         const auto [widget, editor] = factory(this);

@@ -236,16 +236,8 @@ Outbound: %4</translation>
 <context>
     <name>DialogAbout</name>
     <message>
-        <source>About Throne</source>
-        <translation>О Throne</translation>
-    </message>
-    <message>
         <source>Version:</source>
         <translation>Версия:</translation>
-    </message>
-    <message>
-        <source>Open-source and cross platform Desktop Proxy management utility developed as a successor to Nekoray.</source>
-        <translation>Кроссплатформенная утилита с открытым исходным кодом для управления прокси на компьютере, созданная как преемник Nekoray.</translation>
     </message>
     <message>
         <source>Support Throne</source>
@@ -254,6 +246,14 @@ Outbound: %4</translation>
     <message>
         <source>Unknown</source>
         <translation>Неизвестно</translation>
+    </message>
+    <message>
+        <source>About 4Throne+</source>
+        <translation>О 4Throne+</translation>
+    </message>
+    <message>
+        <source>A desktop proxy client based on Throne.</source>
+        <translation>Настольный прокси-клиент на базе Throne.</translation>
     </message>
 </context>
 <context>
@@ -265,10 +265,6 @@ Outbound: %4</translation>
     <message>
         <source>Update</source>
         <translation>Обновление</translation>
-    </message>
-    <message>
-        <source>Throne %1 is available, you are using %2.</source>
-        <translation>Доступна версия Throne %1, у вас установлена %2.</translation>
     </message>
     <message>
         <source>Release notes are unavailable.</source>
@@ -286,6 +282,14 @@ Outbound: %4</translation>
     <message>
         <source>Close</source>
         <translation>Закрыть</translation>
+    </message>
+    <message>
+        <source>%1 is available. You are using 4Throne+ %2.</source>
+        <translation>Доступен %1. Установлен 4Throne+ %2.</translation>
+    </message>
+    <message>
+        <source>Switch to official Throne</source>
+        <translation>Перейти на официальный Throne</translation>
     </message>
 </context>
 <context>
@@ -8521,10 +8525,6 @@ Close without saving?</source>
         <translation>Статистика трафика</translation>
     </message>
     <message>
-        <source>Check for updates</source>
-        <translation>Проверить наличие обновлений</translation>
-    </message>
-    <message>
         <source>Tun Settings</source>
         <translation>Настройки режима Tun</translation>
     </message>
@@ -9591,10 +9591,6 @@ Name: %1</source>
         <translation>Файлы геоданных уже загружаются.</translation>
     </message>
     <message>
-        <source>Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.</source>
-        <translation>Обновление недоступно, пока из этой установки работает фоновый Throne (PID %1); сначала остановите его.</translation>
-    </message>
-    <message>
         <source>Kill switch is blocking traffic</source>
         <translation>Kill switch блокирует трафик</translation>
     </message>
@@ -9978,6 +9974,90 @@ Error: %2</source>
             <numerusform>%n профилей не удалось протестировать: сеть была недоступна.</numerusform>
         </translation>
     </message>
+    <message>
+        <source>Check official Throne releases</source>
+        <translation>Проверить обновления Throne</translation>
+    </message>
+    <message>
+        <source>Check for 4Throne+ updates</source>
+        <translation>Проверить обновления 4Throne+</translation>
+    </message>
+    <message>
+        <source>New Hysteria profile…</source>
+        <translation>Новый профиль Hysteria…</translation>
+    </message>
+    <message>
+        <source>Auto-connect to the best server</source>
+        <translation>Автоподключение к лучшему серверу</translation>
+    </message>
+    <message>
+        <source>Check servers in this group and switch automatically when a server fails.</source>
+        <translation>Проверить серверы этой группы и автоматически переключиться при сбое.</translation>
+    </message>
+    <message>
+        <source>Auto · %1</source>
+        <translation>Авто · %1</translation>
+    </message>
+    <message>
+        <source>Add a compatible proxy profile to this group first. You can paste a server link or import a subscription.</source>
+        <translation>Добавьте в эту группу профиль прокси. Можно вставить ссылку на сервер или импортировать подписку.</translation>
+    </message>
+    <message>
+        <source>zapret / zapret2…</source>
+        <translation>zapret / zapret2…</translation>
+    </message>
+    <message>
+        <source>4Throne+ updates</source>
+        <translation>Обновления 4Throne+</translation>
+    </message>
+    <message>
+        <source>Official Throne releases</source>
+        <translation>Официальные релизы Throne</translation>
+    </message>
+    <message>
+        <source>This build has no GitHub repository configured for 4Throne+ releases.</source>
+        <translation>В этой сборке не задан репозиторий GitHub для обновлений 4Throne+.</translation>
+    </message>
+    <message>
+        <source>There is no release archive for this platform.</source>
+        <translation>Для этой платформы нет архива релиза.</translation>
+    </message>
+    <message>
+        <source>GitHub returned an invalid release list.</source>
+        <translation>GitHub вернул некорректный список релизов.</translation>
+    </message>
+    <message>
+        <source>No newer 4Throne+ release is available for this platform.</source>
+        <translation>Для этой платформы нет более новой версии 4Throne+.</translation>
+    </message>
+    <message>
+        <source>No compatible official Throne release is available for this platform.</source>
+        <translation>Для этой платформы нет подходящей официальной версии Throne.</translation>
+    </message>
+    <message>
+        <source>Stop the background Throne process (PID %1) before installing an update.</source>
+        <translation>Перед установкой обновления остановите фоновый процесс Throne (PID %1).</translation>
+    </message>
+    <message>
+        <source>Use the release page to install an update for this installation.</source>
+        <translation>Для этой установки скачайте обновление со страницы релиза.</translation>
+    </message>
+    <message>
+        <source>This archive has no SHA-256 checksum. The in-app installer needs it to verify the download.</source>
+        <translation>У архива нет контрольной суммы SHA-256, необходимой для проверки перед установкой.</translation>
+    </message>
+    <message>
+        <source>Installing this release will replace 4Throne+ with official Throne.</source>
+        <translation>Установка этого релиза заменит 4Throne+ официальной версией Throne.</translation>
+    </message>
+    <message>
+        <source>The update is ready. Restart to install it?</source>
+        <translation>Обновление готово. Перезапустить приложение для установки?</translation>
+    </message>
+    <message>
+        <source>Official Throne is ready. Restart to replace this 4Throne+ installation?</source>
+        <translation>Официальный Throne скачан. Перезапустить приложение и заменить 4Throne+?</translation>
+    </message>
 </context>
 <context>
     <name>OtpItem</name>
@@ -10313,22 +10393,6 @@ Throne продолжает попытки в фоне; перезапуск Thr
     <message>
         <source>Update</source>
         <translation>Обновление</translation>
-    </message>
-    <message>
-        <source>Not official support platform</source>
-        <translation>Платформа официально не поддерживается</translation>
-    </message>
-    <message>
-        <source>Requesting update error: %1</source>
-        <translation>Ошибка запроса обновления: %1</translation>
-    </message>
-    <message>
-        <source>No update</source>
-        <translation>Обновлений нет</translation>
-    </message>
-    <message>
-        <source>Update is ready, restart to install?</source>
-        <translation>Обновление готово, перезапустить программу для установки?</translation>
     </message>
     <message>
         <source>Select</source>
@@ -11837,6 +11901,10 @@ Throne продолжает попытки в фоне; перезапуск Thr
     <message>
         <source>Extra Core</source>
         <translation>Доп. ядро</translation>
+    </message>
+    <message>
+        <source>The downloaded file did not match the release checksum.</source>
+        <translation>Контрольная сумма скачанного файла не совпала с контрольной суммой релиза.</translation>
     </message>
 </context>
 <context>
@@ -15741,6 +15809,10 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Must be a string.</source>
         <translation>Должно быть строкой.</translation>
     </message>
+    <message>
+        <source>The Hysteria Realm local port is ignored; the core assigns it automatically.</source>
+        <translation>Локальный порт Hysteria Realm из ссылки пропущен. Ядро назначает его автоматически.</translation>
+    </message>
 </context>
 <context>
     <name>Sys::CoreElevation</name>
@@ -17450,6 +17522,97 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>Disable</source>
         <translation>Отключить</translation>
+    </message>
+</context>
+<context>
+    <name>DialogZapret</name>
+    <message>
+        <source>zapret / zapret2</source>
+        <translation>zapret / zapret2</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>Обзор…</translation>
+    </message>
+    <message>
+        <source>Stopped</source>
+        <translation>Остановлен</translation>
+    </message>
+    <message>
+        <source>zapret process output</source>
+        <translation>Журнал процесса zapret</translation>
+    </message>
+    <message>
+        <source>Process messages appear here after start.</source>
+        <translation>После запуска здесь появятся сообщения процесса.</translation>
+    </message>
+    <message>
+        <source>&amp;Engine</source>
+        <translation>&amp;Движок</translation>
+    </message>
+    <message>
+        <source>&amp;Executable</source>
+        <translation>&amp;Исполняемый файл</translation>
+    </message>
+    <message>
+        <source>&amp;Arguments</source>
+        <translation>&amp;Аргументы</translation>
+    </message>
+    <message>
+        <source>Enter the arguments from your zapret strategy. Quote paths containing spaces.</source>
+        <translation>Введите аргументы вашей стратегии zapret. Пути с пробелами заключайте в кавычки.</translation>
+    </message>
+    <message>
+        <source>Get zapret for Windows</source>
+        <translation>Скачать zapret для Windows</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Запустить</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Остановить</translation>
+    </message>
+    <message>
+        <source>Running %1</source>
+        <translation>Запущен %1</translation>
+    </message>
+    <message>
+        <source>Could not start %1. %2</source>
+        <translation>Не удалось запустить %1. %2</translation>
+    </message>
+    <message>
+        <source>%1 exited with code %2. See the process output below.</source>
+        <translation>%1 завершился с кодом %2. Подробности в журнале ниже.</translation>
+    </message>
+    <message>
+        <source>Could not save zapret settings.</source>
+        <translation>Не удалось сохранить настройки zapret.</translation>
+    </message>
+    <message>
+        <source>Select %1</source>
+        <translation>Выберите %1</translation>
+    </message>
+    <message>
+        <source>Select a valid %1 file from the extracted Windows bundle.</source>
+        <translation>Выберите файл %1 из распакованного комплекта для Windows.</translation>
+    </message>
+    <message>
+        <source>Enter the arguments for your zapret strategy.</source>
+        <translation>Введите аргументы вашей стратегии zapret.</translation>
+    </message>
+    <message>
+        <source>Starting %1…</source>
+        <translation>Запускается %1…</translation>
+    </message>
+    <message>
+        <source>Stopping %1…</source>
+        <translation>Останавливается %1…</translation>
+    </message>
+    <message>
+        <source>Restart as administrator</source>
+        <translation>Перезапустить от имени администратора</translation>
     </message>
 </context>
 </TS>

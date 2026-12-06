@@ -1,3 +1,11 @@
+#### 0.1.0
+
+* First 4Throne+ release, based on Throne 1.4.6.
+* Auto-connect to the lowest-latency reachable server in a group and switch when it fails.
+* Import Hysteria port ranges and Hysteria2 Realm links, and create Hysteria2 profiles from the Program menu.
+* Configure and control the zapret and zapret2 Windows engines from Tools.
+* Check for 4Throne+ updates or switch to official Throne from the Program menu.
+
 #### 1.4.6
 
 * Allow custom Xray configs as routing rule outbounds

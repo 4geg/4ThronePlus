@@ -55,6 +55,7 @@
 #include "include/ui/utils/ThemedIcon.hpp"
 
 #include "include/ui/group/dialog_edit_group.h"
+#include "include/ui/profile/dialog_edit_profile.h"
 #include "include/ui/utils/NativeFileDialog.h"
 
 #ifdef Q_OS_LINUX
@@ -331,6 +332,9 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
     ui->menuRouting_Menu->installEventFilter(this);
     ui->toolButton_testing->setMenu(ui->menuTesting);
     ui->toolButton_tools->setMenu(ui->menuTools);
+#ifdef Q_OS_WIN
+    connect(ui->menuTools->addAction(tr("zapret / zapret2…")), &QAction::triggered, this, &MainWindow::showZapret);
+#endif
     ui->toolButton_program->installEventFilter(this);
 
     designMinimumSize = minimumSize();
@@ -356,7 +360,13 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
         m_autoSelectorDialog->raise();
         m_autoSelectorDialog->activateWindow();
     });
-    connect(ui->actionCheck_For_Update, &QAction::triggered, this, [=,this] { runOnNewThread([=,this] { CheckUpdate(); }); });
+    connect(ui->actionCheck_For_Update, &QAction::triggered, this, [this] { CheckUpdate(false); });
+    connect(ui->actionCheck_Fork_Update, &QAction::triggered, this, [this] { CheckUpdate(true); });
+    connect(ui->actionConnect_Best, &QAction::triggered, this, &MainWindow::connectBestInCurrentGroup);
+    connect(ui->actionAdd_Hysteria, &QAction::triggered, this, [this] {
+        auto *dialog = new DialogEditProfile("hysteria", Configs::dataManager->settingsRepo->current_group, this);
+        connect(dialog, &QDialog::finished, dialog, &QDialog::deleteLater);
+    });
     connect(ui->actionAbout, &QAction::triggered, this, [=, this] {
         USE_DIALOG(DialogAbout)
     });
@@ -376,10 +386,6 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
             }
         });
     });
-    if (!QFile::exists(QApplication::applicationDirPath() + "/updater") && !QFile::exists(QApplication::applicationDirPath() + "/updater.exe"))
-    {
-        ui->actionCheck_For_Update->setDisabled(true);
-    }
 
     setupConnectionList();
     ui->stats_widget->tabBar()->setCurrentIndex(Configs::dataManager->settingsRepo->stats_tab);

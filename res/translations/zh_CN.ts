@@ -236,16 +236,8 @@ Outbound: %4</source>
 <context>
     <name>DialogAbout</name>
     <message>
-        <source>About Throne</source>
-        <translation>关于 Throne</translation>
-    </message>
-    <message>
         <source>Version:</source>
         <translation>版本:</translation>
-    </message>
-    <message>
-        <source>Open-source and cross platform Desktop Proxy management utility developed as a successor to Nekoray.</source>
-        <translation>作为 Nekoray 后继者开发的开源且跨平台的桌面代理管理实用工具。</translation>
     </message>
     <message>
         <source>Support Throne</source>
@@ -254,6 +246,14 @@ Outbound: %4</source>
     <message>
         <source>Unknown</source>
         <translation>未知</translation>
+    </message>
+    <message>
+        <source>About 4Throne+</source>
+        <translation>关于 4Throne+</translation>
+    </message>
+    <message>
+        <source>A desktop proxy client based on Throne.</source>
+        <translation>基于 Throne 的桌面代理客户端。</translation>
     </message>
 </context>
 <context>
@@ -4667,10 +4667,6 @@ Close without saving?</source>
         <translation>更新</translation>
     </message>
     <message>
-        <source>Throne %1 is available, you are using %2.</source>
-        <translation>Throne %1 可供使用，你正在使用 %2。</translation>
-    </message>
-    <message>
         <source>Release notes are unavailable.</source>
         <translation>暂无发布说明。</translation>
     </message>
@@ -4686,6 +4682,14 @@ Close without saving?</source>
     <message>
         <source>Close</source>
         <translation>关闭</translation>
+    </message>
+    <message>
+        <source>%1 is available. You are using 4Throne+ %2.</source>
+        <translation>%1 已可用。当前使用的是 4Throne+ %2。</translation>
+    </message>
+    <message>
+        <source>Switch to official Throne</source>
+        <translation>切换到官方 Throne</translation>
     </message>
 </context>
 <context>
@@ -8507,10 +8511,6 @@ Close without saving?</source>
         <translation>流量统计</translation>
     </message>
     <message>
-        <source>Check for updates</source>
-        <translation>检查更新</translation>
-    </message>
-    <message>
         <source>[Auto selector] Reusing existing test results; ranked %1 profiles.</source>
         <translation>[自动选择器] 正在重用现有测试结果； 已排名 %1 个配置档。</translation>
     </message>
@@ -9321,10 +9321,6 @@ Close without saving?</source>
         <translation>安装仪表盘失败</translation>
     </message>
     <message>
-        <source>Update is unavailable while a background Throne (PID %1) runs from this installation; stop it first.</source>
-        <translation>从这个安装中运行的后台 Throne (PID %1) 会导致更新不可用；请先停止它。</translation>
-    </message>
-    <message>
         <source>Last download request has not finished yet</source>
         <translation>上次的下载请求尚未完成</translation>
     </message>
@@ -9889,6 +9885,90 @@ Error: %2</source>
         <translation>
             <numerusform>%n 个配置档因网络不可用而未能测试。</numerusform>
         </translation>
+    </message>
+    <message>
+        <source>Check official Throne releases</source>
+        <translation>检查官方 Throne 版本</translation>
+    </message>
+    <message>
+        <source>Check for 4Throne+ updates</source>
+        <translation>检查 4Throne+ 更新</translation>
+    </message>
+    <message>
+        <source>New Hysteria profile…</source>
+        <translation>新建 Hysteria 配置…</translation>
+    </message>
+    <message>
+        <source>Auto-connect to the best server</source>
+        <translation>自动连接到最佳服务器</translation>
+    </message>
+    <message>
+        <source>Check servers in this group and switch automatically when a server fails.</source>
+        <translation>检测此组的服务器，并在服务器故障时自动切换。</translation>
+    </message>
+    <message>
+        <source>Auto · %1</source>
+        <translation>自动 · %1</translation>
+    </message>
+    <message>
+        <source>Add a compatible proxy profile to this group first. You can paste a server link or import a subscription.</source>
+        <translation>请先为此组添加兼容的代理配置。可以粘贴服务器链接或导入订阅。</translation>
+    </message>
+    <message>
+        <source>zapret / zapret2…</source>
+        <translation>zapret / zapret2…</translation>
+    </message>
+    <message>
+        <source>4Throne+ updates</source>
+        <translation>4Throne+ 更新</translation>
+    </message>
+    <message>
+        <source>Official Throne releases</source>
+        <translation>官方 Throne 版本</translation>
+    </message>
+    <message>
+        <source>This build has no GitHub repository configured for 4Throne+ releases.</source>
+        <translation>此构建未配置用于 4Throne+ 更新的 GitHub 仓库。</translation>
+    </message>
+    <message>
+        <source>There is no release archive for this platform.</source>
+        <translation>此平台没有可用的发布压缩包。</translation>
+    </message>
+    <message>
+        <source>GitHub returned an invalid release list.</source>
+        <translation>GitHub 返回的版本列表无效。</translation>
+    </message>
+    <message>
+        <source>No newer 4Throne+ release is available for this platform.</source>
+        <translation>此平台没有更新的 4Throne+ 版本。</translation>
+    </message>
+    <message>
+        <source>No compatible official Throne release is available for this platform.</source>
+        <translation>此平台没有兼容的官方 Throne 版本。</translation>
+    </message>
+    <message>
+        <source>Stop the background Throne process (PID %1) before installing an update.</source>
+        <translation>安装更新前，请停止后台 Throne 进程（PID %1）。</translation>
+    </message>
+    <message>
+        <source>Use the release page to install an update for this installation.</source>
+        <translation>此安装方式需要从版本页面下载更新。</translation>
+    </message>
+    <message>
+        <source>This archive has no SHA-256 checksum. The in-app installer needs it to verify the download.</source>
+        <translation>此压缩包没有 SHA-256 校验和。应用内安装程序需要校验和来验证下载。</translation>
+    </message>
+    <message>
+        <source>Installing this release will replace 4Throne+ with official Throne.</source>
+        <translation>安装此版本会将 4Throne+ 替换为官方 Throne。</translation>
+    </message>
+    <message>
+        <source>The update is ready. Restart to install it?</source>
+        <translation>更新已就绪。是否重启并安装？</translation>
+    </message>
+    <message>
+        <source>Official Throne is ready. Restart to replace this 4Throne+ installation?</source>
+        <translation>官方 Throne 已下载。是否重启并替换当前的 4Throne+？</translation>
     </message>
 </context>
 <context>
@@ -11008,22 +11088,6 @@ How to update?</source>
         <translation>更新</translation>
     </message>
     <message>
-        <source>Not official support platform</source>
-        <translation>非官方支持平台</translation>
-    </message>
-    <message>
-        <source>Requesting update error: %1</source>
-        <translation>请求更新时出错：%1</translation>
-    </message>
-    <message>
-        <source>No update</source>
-        <translation>无更新</translation>
-    </message>
-    <message>
-        <source>Update is ready, restart to install?</source>
-        <translation>更新已准备好，重启进行安装吗？</translation>
-    </message>
-    <message>
         <source>a profile that no longer exists</source>
         <translation>不再存在的配置档</translation>
     </message>
@@ -11800,6 +11864,10 @@ Throne 会在后台持续重试；重启 Throne 也会触发重试。</translati
     <message>
         <source>Extra Core</source>
         <translation>额外核心</translation>
+    </message>
+    <message>
+        <source>The downloaded file did not match the release checksum.</source>
+        <translation>下载文件的校验和与发布版本不符。</translation>
     </message>
 </context>
 <context>
@@ -15623,6 +15691,10 @@ Remove that endpoint from this routing profile as well?</source>
         <source>Must be a string.</source>
         <translation>必须是一个字符串。</translation>
     </message>
+    <message>
+        <source>The Hysteria Realm local port is ignored; the core assigns it automatically.</source>
+        <translation>Hysteria Realm 链接中的本地端口已忽略，由核心自动分配。</translation>
+    </message>
 </context>
 <context>
     <name>XrayMuxSettingsWidget</name>
@@ -17304,6 +17376,97 @@ Remove that endpoint from this routing profile as well?</source>
     <message>
         <source>unsupported protocol version</source>
         <translation>不支持的协议版本</translation>
+    </message>
+</context>
+<context>
+    <name>DialogZapret</name>
+    <message>
+        <source>zapret / zapret2</source>
+        <translation>zapret / zapret2</translation>
+    </message>
+    <message>
+        <source>Browse…</source>
+        <translation>浏览…</translation>
+    </message>
+    <message>
+        <source>Stopped</source>
+        <translation>已停止</translation>
+    </message>
+    <message>
+        <source>zapret process output</source>
+        <translation>zapret 进程日志</translation>
+    </message>
+    <message>
+        <source>Process messages appear here after start.</source>
+        <translation>启动后，进程消息将显示在这里。</translation>
+    </message>
+    <message>
+        <source>&amp;Engine</source>
+        <translation>引擎(&amp;E)</translation>
+    </message>
+    <message>
+        <source>&amp;Executable</source>
+        <translation>可执行文件(&amp;X)</translation>
+    </message>
+    <message>
+        <source>&amp;Arguments</source>
+        <translation>参数(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Enter the arguments from your zapret strategy. Quote paths containing spaces.</source>
+        <translation>输入 zapret 策略的参数。带空格的路径请用引号括起来。</translation>
+    </message>
+    <message>
+        <source>Get zapret for Windows</source>
+        <translation>获取 Windows 版 zapret</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>启动</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Running %1</source>
+        <translation>正在运行 %1</translation>
+    </message>
+    <message>
+        <source>Could not start %1. %2</source>
+        <translation>无法启动 %1。%2</translation>
+    </message>
+    <message>
+        <source>%1 exited with code %2. See the process output below.</source>
+        <translation>%1 已退出，退出代码为 %2。详见下方日志。</translation>
+    </message>
+    <message>
+        <source>Could not save zapret settings.</source>
+        <translation>无法保存 zapret 设置。</translation>
+    </message>
+    <message>
+        <source>Select %1</source>
+        <translation>选择 %1</translation>
+    </message>
+    <message>
+        <source>Select a valid %1 file from the extracted Windows bundle.</source>
+        <translation>请从解压后的 Windows 软件包中选择有效的 %1 文件。</translation>
+    </message>
+    <message>
+        <source>Enter the arguments for your zapret strategy.</source>
+        <translation>请输入 zapret 策略的参数。</translation>
+    </message>
+    <message>
+        <source>Starting %1…</source>
+        <translation>正在启动 %1…</translation>
+    </message>
+    <message>
+        <source>Stopping %1…</source>
+        <translation>正在停止 %1…</translation>
+    </message>
+    <message>
+        <source>Restart as administrator</source>
+        <translation>以管理员身份重启</translation>
     </message>
 </context>
 </TS>

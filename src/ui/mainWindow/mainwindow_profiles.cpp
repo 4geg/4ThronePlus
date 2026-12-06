@@ -33,6 +33,8 @@
 #include "include/ui/utils/ScreenQrScanner.h"
 
 #include "include/api/RPC.h"
+#include "include/configs/AutoSelectorPlan.h"
+#include "include/configs/outbounds/autoselector.h"
 #include "include/configs/generate.h"
 #include "include/configs/sub/GroupUpdater.hpp"
 #include "include/database/GroupsRepo.h"
@@ -72,6 +74,41 @@ void MainWindow::on_profilesTableView_doubleClicked(const QModelIndex &index) {
 void MainWindow::on_menu_add_from_input_triggered() {
     auto dialog = new DialogEditProfile("autoselector", Configs::dataManager->settingsRepo->current_group, this);
     connect(dialog, &QDialog::finished, dialog, &QDialog::deleteLater);
+}
+
+void MainWindow::connectBestInCurrentGroup() {
+    if (select_mode) return;
+    auto &data = *Configs::dataManager;
+    const auto group = data.groupsRepo->CurrentGroup();
+    if (!group) return;
+
+    const QList<int> tracked{group->id};
+    const auto title = tr("Auto-connect to the best server");
+    for (const auto &profile : data.profilesRepo->GetProfileBatch(group->Profiles())) {
+        const auto *selector = profile->AutoSelector();
+        if (selector && selector->gids == tracked && !selector->Prioritized() && !selector->balance &&
+            selector->nameFilter.isEmpty() && selector->countryFilter.isEmpty() && selector->pinnedID < 0 &&
+            Configs::PlanAutoSelector(profile).error.isEmpty()) {
+            profile_start(profile->id);
+            return;
+        }
+    }
+
+    const auto profile = data.profilesRepo->NewProfile("autoselector");
+    profile->gid = group->id;
+    auto *selector = profile->AutoSelector();
+    selector->name = tr("Auto · %1").arg(group->name);
+    selector->gids = tracked;
+    selector->toleranceMs = 50;
+    if (!Configs::PlanAutoSelector(profile).error.isEmpty()) {
+        MessageBoxInfo(title, tr("Add a compatible proxy profile to this group first. You can paste a server link or import a subscription."));
+        return;
+    }
+    if (const auto error = Engine::ProfileService::Add(profile, group->id)) {
+        MessageBoxWarning(title, error->message);
+        return;
+    }
+    profile_start(profile->id);
 }
 
 void MainWindow::on_menu_add_from_clipboard_triggered() {

@@ -2,7 +2,19 @@
 if (NOT DEFINED INPUT_VERSION)
     set(INPUT_VERSION "$ENV{INPUT_VERSION}")
 endif ()
+if (INPUT_VERSION STREQUAL "")
+    set(INPUT_VERSION "0.1.0")
+endif ()
 set(NKR_VERSION "${INPUT_VERSION}")
+set(THRONE_UPSTREAM_VERSION "1.4.6")
+set(_fork_repository "$ENV{GITHUB_REPOSITORY}")
+if (_fork_repository STREQUAL "" OR _fork_repository STREQUAL "throneproj/Throne")
+    set(_fork_repository "4geg/4ThronePlus")
+endif ()
+set(THRONE_FORK_REPOSITORY "${_fork_repository}" CACHE STRING "GitHub owner/repository for 4Throne+ releases")
+if (THRONE_FORK_REPOSITORY AND NOT THRONE_FORK_REPOSITORY MATCHES "^[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+$")
+    message(FATAL_ERROR "THRONE_FORK_REPOSITORY must be a GitHub owner/repository")
+endif ()
 
 # Derive numeric parts for Windows PE VERSIONINFO (X.Y.Z.W) from NKR_VERSION.
 # Examples:

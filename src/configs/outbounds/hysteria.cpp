@@ -288,23 +288,29 @@ namespace Configs {
 
     bool hysteria::ParseFromLink(const QString& link)
     {
-        auto url = QUrl(link);
-        if (!url.isValid())
-        {
-            if(!url.errorString().startsWith("Invalid port"))
-                return false;
-            QString authority = url.authority();
-            int portStartIndex = link.indexOf(authority) + authority.length();
-            QRegularExpressionMatch match = QRegularExpression("^:([\\d,\\-]+)").match(link.mid(portStartIndex));
-            if (match.hasMatch()) {
-                server_ports = portsToPorts(match.captured(1).split(",", Qt::SkipEmptyParts));
-            }
+        auto normalizedLink = link;
+        auto url = QUrl(normalizedLink);
+        if (!url.isValid()) {
+            // A Hysteria URI can put a port list in its authority, which QUrl only accepts with a single port.
+            static const QRegularExpression portList(QStringLiteral(
+                R"(^[a-z][a-z0-9+.-]*://(?:[^/?#]*@)?(?:\[[^\]]+\]|[^:/?#@]+)(:([0-9,-]+))(?=[/?#]|$))"),
+                QRegularExpression::CaseInsensitiveOption);
+            const auto match = portList.match(link);
+            const auto ports = match.captured(2);
+            if (!match.hasMatch() || (!ports.contains(u',') && !ports.contains(u'-'))) return false;
+            normalizedLink.remove(match.capturedStart(1), match.capturedLength(1));
+            url = QUrl(normalizedLink);
+            if (!url.isValid()) return false;
+            server_ports = portsToPorts(ports.split(u','));
         }
         auto query = QUrlQuery(url.query());
+        const auto scheme = url.scheme();
+        realm_enabled = scheme == "hysteria2+realm" || scheme == "hysteria2+realm+http";
+        if (realm_enabled && (!server_ports.isEmpty() || query.hasQueryItem("mport"))) return false;
 
-        outbound::ParseFromLink(link);
+        if (!outbound::ParseFromLink(normalizedLink)) return false;
 
-        if (url.scheme() == "hysteria") {
+        if (scheme == "hysteria") {
             protocol_version = "1";
             if (query.hasQueryItem("protocol")) hysteriaRejectTransport("protocol", query.queryItemValue("protocol"));
             if (query.hasQueryItem("obfsParam")) obfs = query.queryItemValue("obfsParam", QUrl::FullyDecoded);
@@ -313,15 +319,37 @@ namespace Configs {
                 auth_type = "BASE64";
             }
             if (query.hasQueryItem("auth")) {
-                auth = query.queryItemValue("auth");
+                auth = query.queryItemValue("auth", QUrl::FullyDecoded);
                 auth_type = "STRING";
             }
         } else {
             protocol_version = "2";
-            if (url.password().isEmpty()) {
-                password = url.userName();
+            const auto userInfo = QUrl::fromPercentEncoding(url.userInfo(QUrl::FullyEncoded).toLatin1());
+            if (realm_enabled) {
+                auto rendezvous = url;
+                rendezvous.setScheme(scheme == "hysteria2+realm+http" ? "http" : "https");
+                rendezvous.setUserInfo(QString());
+                rendezvous.setPath({});
+                rendezvous.setQuery(QString());
+                rendezvous.setFragment({});
+                realm_server_url = rendezvous.toString(QUrl::FullyEncoded);
+                realm_id = url.path(QUrl::FullyDecoded).mid(1);
+                realm_token = userInfo;
+                password = query.queryItemValue("auth", QUrl::FullyDecoded);
+                realm_stun_servers = query.allQueryItemValues("stun", QUrl::FullyDecoded);
+                if (realm_stun_servers.isEmpty()) {
+                    // The official client uses these when a Realm URI omits STUN overrides.
+                    realm_stun_servers = {"stun.nextcloud.com:3478", "stun.sip.us:3478", "global.stun.twilio.com:3478"};
+                }
+                if (query.hasQueryItem("lport")) {
+                    ParseDiag::Warn("lport", QCoreApplication::translate("Validation", "The Hysteria Realm local port is ignored; the core assigns it automatically."));
+                }
+                server.clear();
+                server_port = 0;
+                url.setScheme("hysteria2");
+                normalizedLink = url.toString(QUrl::FullyEncoded);
             } else {
-                password = url.userName() + ":" + url.password();
+                password = userInfo;
             }
             if (query.hasQueryItem("obfs-password")) {
                 obfs = query.queryItemValue("obfs-password", QUrl::FullyDecoded);
@@ -364,7 +392,7 @@ namespace Configs {
             server_ports = portsToPorts(query.queryItemValue("mport", QUrl::FullyDecoded).split(",", Qt::SkipEmptyParts));
         }
 
-        tls->ParseFromLink(link);
+        tls->ParseFromLink(normalizedLink);
         tls->enabled = true; // Hysteria always uses tls
         // Hex here, base64 in sing-box's certificate_sha256, which (unlike the official client) matches only the leaf certificate.
         if (query.hasQueryItem("pinSHA256")) {
@@ -384,13 +412,13 @@ namespace Configs {
                 if (!tls->certificate_sha256.contains(hash)) tls->certificate_sha256 << hash;
             }
         }
-        quic->ParseFromLink(link);
+        quic->ParseFromLink(normalizedLink);
         if (protocol_version == "1") {
             hysteriaFoldV1Quic(*quic, query.queryItemValue("recv_window_conn"), query.queryItemValue("recv_window"),
                                query.queryItemValue("disable_mtu_discovery") == "true");
         }
 
-        if (server_port == 0 && server_ports.isEmpty()) server_port = 443;
+        if (!realm_enabled && server_port == 0 && server_ports.isEmpty()) server_port = 443;
 
         return true;
     }

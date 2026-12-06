@@ -291,7 +291,7 @@ void MainWindow::refresh_status(const QString &traffic_update) {
 }
 
 void MainWindow::refresh_window_title() {
-    QString title = software_name;
+    QString title = QStringLiteral("4Throne+");
     if (const auto version = QStringLiteral(NKR_VERSION); !version.isEmpty()) title += QLatin1Char(' ') + version;
     if (Configs::KnownAdmin().value_or(false)) title += QStringLiteral(" [Admin]");
     setWindowTitle(title);
@@ -319,7 +319,7 @@ void MainWindow::refresh_tray_tooltip() {
     if (settings->kill_switch && killSwitchState == Sys::KillSwitch::State::Failed) {
         tt << "[" + (killSwitchBlocking ? tr("Kill switch is blocking traffic") : tr("Kill switch: not active")) + "]";
     }
-    tt << software_name;
+    tt << QStringLiteral("4Throne+");
     if (!activeRouteName.isEmpty()) {
         tt << "[" + activeRouteName + "]";
     }

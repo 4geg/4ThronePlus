@@ -1,0 +1,82 @@
+name: 4Throne+ Windows portable
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 4Throne+ version
+        required: true
+        default: '0.1.0'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      INPUT_VERSION: ${{ inputs.version }}
+      QT_VERSION: '6.12.1'
+      UPSTREAM_VERSION: '1.4.6'
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Validate version
+        shell: pwsh
+        run: |
+          if ($env:INPUT_VERSION -cnotmatch '^v?\d+\.\d+\.\d+(-(alpha|beta|rc)\.?\d*)?$') {
+            throw 'Use a version such as 0.1.0 or 0.1.0-rc.1.'
+          }
+
+      - name: Download Qt, OpenSSL and the upstream core and updater
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fLso qt.7z "https://github.com/throneproj/buildqt/releases/download/Qt_${QT_VERSION}/Qt_${QT_VERSION}_x64.7z"
+          curl -fLso openssl.7z https://github.com/throneproj/env_windows_legacy/releases/download/latest/openssl_x64.7z
+          7z x qt.7z
+          7z x openssl.7z
+          mkdir -p stage build
+          name="Throne-${UPSTREAM_VERSION}-windows64.zip"
+          curl -fLso upstream.json "https://api.github.com/repos/throneproj/Throne/releases/tags/${UPSTREAM_VERSION}"
+          digest=$(jq -er --arg name "$name" '.assets[] | select(.name == $name) | .digest | select(test("^sha256:[a-f0-9]{64}$"))' upstream.json)
+          curl -fLso upstream.zip "https://github.com/throneproj/Throne/releases/download/${UPSTREAM_VERSION}/${name}"
+          printf '%s  upstream.zip\n' "${digest#sha256:}" | sha256sum -c -
+          7z x upstream.zip -ostage
+          curl -fLso build/srslist.h https://raw.githubusercontent.com/throneproj/routeprofiles/rule-set/srslist.h
+
+      - name: Build and verify translations
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'MSVC not found' }
+          $env:CMAKE_PREFIX_PATH = "$PWD/Qt/lib/cmake"
+          $env:OPENSSL_ROOT_DIR = "$PWD/openssl"
+          $buildScript = Join-Path $env:RUNNER_TEMP 'build-4throne.cmd'
+          @"
+          @call "$vs\VC\Auxiliary\Build\vcvarsall.bat" x64 || exit /b 1
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release || exit /b 1
+          cmake --build build --parallel 2 || exit /b 1
+          "@ | Set-Content -LiteralPath $buildScript -Encoding ascii
+          & $buildScript
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -I script/check_translations.py --lupdate "$PWD/Qt/bin/lupdate.exe"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Package portable build
+        shell: pwsh
+        run: |
+          if (!(Test-Path stage/Throne/updater.exe) -or !(Test-Path stage/Throne/ThroneCore.exe)) {
+            throw 'The upstream archive is missing the core or updater.'
+          }
+          Copy-Item build/Throne.exe stage/Throne/Throne.exe -Force
+          Compress-Archive -Path stage/Throne -DestinationPath "Throne-$env:INPUT_VERSION-windows64.zip"
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: 4ThronePlus-${{ inputs.version }}-windows64
+          path: Throne-${{ inputs.version }}-windows64.zip
+          if-no-files-found: error
+          compression-level: 0

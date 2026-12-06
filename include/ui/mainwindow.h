@@ -71,6 +71,9 @@ class DialogVpnAuth;
 class DialogIpLists;
 class DialogRuleTester;
 class CommandPalette;
+#ifdef Q_OS_WIN
+class DialogZapret;
+#endif
 
 namespace Qv2ray::ui {
     class SyntaxHighlighter;
@@ -288,7 +291,11 @@ private:
     // Set by request_unattended_exit: no dialog during the teardown, and a restart stays in the tray when the window was hidden.
     bool m_exitUnattended = false;
     bool m_exitKeepTray = false;
-    QMutex mu_download_update;
+    bool m_updateInProgress = false;
+#ifdef Q_OS_WIN
+    DialogZapret *m_zapretDialog = nullptr;
+    void showZapret();
+#endif
     QMutex mu_download_dashboard;
     class ConnectionsTreeModel *connectionsModel = nullptr;
     class ConnectionsTreeFilterProxyModel *connectionsFilterModel = nullptr;
@@ -554,7 +561,8 @@ private:
     QHash<int, QString> m_scannerNames;
     bool m_scannerPanelShown = false;
 
-    void CheckUpdate();
+    void CheckUpdate(bool fork);
+    void connectBestInCurrentGroup();
 
     void OpenDashboard();
 

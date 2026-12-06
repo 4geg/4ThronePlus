@@ -881,6 +881,10 @@ qt_add_executable(Throne
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
 )
+if (WIN32)
+    target_sources(Throne PRIVATE include/ui/app/dialog_zapret.h src/ui/app/dialog_zapret.cpp)
+    set_property(SOURCE src/ui/app/dialog_zapret.cpp PROPERTY SKIP_UNITY_BUILD_INCLUSION ON)
+endif ()
 
 option(THRONE_ENGINE_LINT "Check the engine/UI boundary on every build" ON)
 if (THRONE_ENGINE_LINT)

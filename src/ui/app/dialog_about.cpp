@@ -16,13 +16,13 @@
 #include "include/global/Configs.hpp"
 
 DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
-    setWindowTitle(tr("About Throne"));
+    setWindowTitle(tr("About 4Throne+"));
 
     auto *icon = new QLabel(this);
     icon->setPixmap(QIcon(QStringLiteral(":/Throne/Throne.png")).pixmap(64));
     icon->setAlignment(Qt::AlignTop);
 
-    auto *title = new QLabel(QStringLiteral("Throne"), this);
+    auto *title = new QLabel(QStringLiteral("4Throne+"), this);
     auto titleFont = title->font();
     titleFont.setBold(true);
     if (titleFont.pointSizeF() > 0) {
@@ -44,12 +44,13 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
 
     auto *versions = new QFormLayout;
     versions->addRow(tr("Version:"), valueLabel(QStringLiteral(NKR_VERSION)));
+    versions->addRow(QStringLiteral("Throne"), valueLabel(QStringLiteral(NKR_THRONE_UPSTREAM_VERSION)));
     versions->addRow(QStringLiteral("sing-box:"), singBoxVersion);
     versions->addRow(QStringLiteral("Xray-core:"), xrayVersion);
     versions->addRow(QStringLiteral("Qt:"), valueLabel(QString::fromLatin1(qVersion())));
     versions->addRow(QStringLiteral("Go:"), goVersion);
 
-    auto *description = new QLabel(tr("Open-source and cross platform Desktop Proxy management utility developed as a successor to Nekoray."), this);
+    auto *description = new QLabel(tr("A desktop proxy client based on Throne."), this);
     description->setWordWrap(true);
     description->setMinimumWidth(fontMetrics().averageCharWidth() * 50);
 
@@ -67,7 +68,8 @@ DialogAbout::DialogAbout(QWidget *parent) : QDialog(parent) {
     auto *github = new QPushButton(QStringLiteral("GitHub"), this);
     github->setAutoDefault(false);
     connect(github, &QPushButton::clicked, this, [] {
-        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/throneproj/Throne")));
+        const auto fork = QStringLiteral(NKR_THRONE_FORK_REPOSITORY);
+        QDesktopServices::openUrl(QUrl(QStringLiteral("https://github.com/") + (fork.isEmpty() ? QStringLiteral("throneproj/Throne") : fork)));
     });
     auto *telegram = new QPushButton(QStringLiteral("Telegram"), this);
     telegram->setAutoDefault(false);

@@ -719,6 +719,7 @@ QToolButton::menu-indicator {
     <addaction name="separator"/>
     <addaction name="menu_add_from_input"/>
     <addaction name="menu_add_from_clipboard"/>
+    <addaction name="actionAdd_Hysteria"/>
     <addaction name="actionAdd_profile_from_File"/>
     <addaction name="menu_scan_qr"/>
     <addaction name="separator"/>
@@ -727,6 +728,7 @@ QToolButton::menu-indicator {
     <addaction name="actionAllow_LAN"/>
     <addaction name="separator"/>
     <addaction name="actionCheck_For_Update"/>
+    <addaction name="actionCheck_Fork_Update"/>
     <addaction name="actionAbout"/>
     <addaction name="separator"/>
     <addaction name="menu_exit"/>
@@ -873,6 +875,7 @@ QToolButton::menu-indicator {
     <addaction name="actionAdd_New_Group"/>
     <addaction name="actionEdit_Group"/>
     <addaction name="actionDelete_Group"/>
+     <addaction name="actionConnect_Best"/>
     <addaction name="menu_test_group"/>
     <addaction name="menu_clean_up"/>
     <addaction name="separator"/>
@@ -1306,7 +1309,25 @@ QToolButton::menu-indicator {
   </action>
   <action name="actionCheck_For_Update">
    <property name="text">
-    <string>Check for updates</string>
+    <string>Check official Throne releases</string>
+   </property>
+  </action>
+  <action name="actionCheck_Fork_Update">
+   <property name="text">
+    <string>Check for 4Throne+ updates</string>
+   </property>
+  </action>
+  <action name="actionAdd_Hysteria">
+   <property name="text">
+    <string>New Hysteria profile…</string>
+   </property>
+  </action>
+  <action name="actionConnect_Best">
+   <property name="text">
+    <string>Auto-connect to the best server</string>
+   </property>
+   <property name="toolTip">
+    <string>Check servers in this group and switch automatically when a server fails.</string>
    </property>
   </action>
   <action name="actionAbout">
